@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafcc, #ffc8dd, #cdb4db);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 8px solid #ff8fab;
+        }
+        
+        h1 {
+            color: #ff4d6d;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0 #ffccd5;
+        }
+        
+        .heart-icon {
+            color: #ff4d6d;
+            font-size: 4rem;
+            margin: 20px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .question {
+            font-size: 2.2rem;
+            color: #590d22;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 18px 45px;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            min-width: 180px;
+        }
+        
+        .btn-yes {
+            background-color: #ff4d6d;
+            color: white;
+        }
+        
+        .btn-yes:hover {
+            background-color: #ff3355;
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 20px rgba(255, 77, 109, 0.3);
+        }
+        
+        .btn-no {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .btn-no:hover {
+            background-color: #5a6268;
+            transform: translateY(-5px);
+        }
+        
+        .back-btn {
+            background-color: #cdb4db;
+            color: #590d22;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            display: none;
+            margin: 0 auto;
+        }
+        
+        .back-btn:hover {
+            background-color: #b8a1c7;
+        }
+        
+        .result {
+            margin-top: 30px;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            display: none;
+        }
+        
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            opacity: 0.8;
+            top: -20px;
+        }
+        
+        .sad-cat {
+            font-size: 10rem;
+            margin-bottom: 20px;
+            animation: sadCat 3s infinite;
+        }
+        
+        @keyframes sadCat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .message {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .happy-message {
+            color: #ff4d6d;
+        }
+        
+        .sad-message {
+            color: #5a6268;
+        }
+        
+        .instructions {
+            color: #6c757d;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            font-style: italic;
+        }
+        
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.3);
+            font-size: 1.5rem;
+            animation: float 8s linear infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            .question { font-size: 1.8rem; }
+            .btn { padding: 15px 35px; font-size: 1.5rem; min-width: 150px; }
+            .container { padding: 30px 20px; }
+        }
+        
+        @media (max-width: 480px) {
+            h1 { font-size: 2.2rem; }
+            .question { font-size: 1.5rem; }
+            .buttons { gap: 20px; }
+            .btn { padding: 12px 25px; font-size: 1.3rem; min-width: 130px; }
+            .message { font-size: 1.8rem; }
+            .sad-cat { font-size: 7rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hearts" id="heartsContainer"></div>
+        
+        <h1>Valentine's Day</h1>
+        <div class="heart-icon">
+            <i class="fas fa-heart"></i>
+        </div>
+        
+        <div class="question">Will you be my Valentine?</div>
+        
+        <div class="buttons">
+            <button class="btn btn-yes" id="yesBtn">YES! <i class="fas fa-heart"></i></button>
+            <button class="btn btn-no" id="noBtn">No <i class="fas fa-sad-cry"></i></button>
+        </div>
+        
+        <div class="result" id="result">
+            <!-- Content will be added by JavaScript -->
+        </div>
+        
+        <button class="btn back-btn" id="backBtn">
+            <i class="fas fa-redo"></i> Try Again
+        </button>
+        
+        <div class="instructions" id="instructions">
+            Click your answer above. Choose wisely!
+        </div>
+    </div>
+    
+    <div class="confetti-container" id="confettiContainer"></div>
+    
+    <script>
+        // DOM Elements
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const backBtn = document.getElementById('backBtn');
+        const resultDiv = document.getElementById('result');
+        const instructions = document.getElementById('instructions');
+        const confettiContainer = document.getElementById('confettiContainer');
+        const heartsContainer = document.getElementById('heartsContainer');
+        
+        // Create floating hearts background
+        for (let i = 0; i < 25; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '<i class="fas fa-heart"></i>';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 10 + 8) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heartsContainer.appendChild(heart);
+        }
+        
+        // Yes Button Click - Show confetti and happy message
+        yesBtn.addEventListener('click', function() {
+            // Show result
+            resultDiv.innerHTML = `
+                <div class="message happy-message">YAY! You made me so happy! <i class="fas fa-heart"></i></div>
+                <div class="heart-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div style="font-size: 1.5rem; color: #590d22; margin-top: 10px;">
+                    You're the best Valentine ever!
+                </div>
+            `;
+            resultDiv.style.display = 'flex';
+            
+            // Hide buttons and instructions
+            document.querySelector('.buttons').style.display = 'none';
+            instructions.style.display = 'none';
+            
+            // Show back button
+            backBtn.style.display = 'block';
+            
+            // Start confetti animation
+            startConfetti();
+        });
+        
+        // No Button Click - Show sad cat
+        noBtn.addEventListener('click', function() {
+            // Show result
+            resultDiv.innerHTML = `
+                <div class="sad-cat">
+                    <i class="fas fa-cat"></i>
+                </div>
+                <div class="message sad-message">Oh no... My heart is broken <i class="fas fa-heart-broken"></i></div>
+                <div style="font-size: 1.5rem; color: #5a6268; margin-top: 10px;">
+                    Are you sure? Maybe reconsider?
+                </div>
+            `;
+            resultDiv.style.display = 'flex';
+            
+            // Hide buttons and instructions
+            document.querySelector('.buttons').style.display = 'none';
+            instructions.style.display = 'none';
+            
+            // Show back button
+            backBtn.style.display = 'block';
+            
+            // Make "No" button move away when hovering (for fun)
+            noBtn.style.position = 'absolute';
+        });
+        
+        // Back Button Click - Reset everything
+        backBtn.addEventListener('click', function() {
+            // Reset to initial state
+            resultDiv.style.display = 'none';
+            document.querySelector('.buttons').style.display = 'flex';
+            instructions.style.display = 'block';
+            backBtn.style.display = 'none';
+            
+            // Stop confetti
+            stopConfetti();
+            
+            // Reset "No" button position
+            noBtn.style.position = 'static';
+        });
+        
+        // Make "No" button move away when hovering (for fun)
+        noBtn.addEventListener('mouseover', function() {
+            const buttonsContainer = document.querySelector('.buttons');
+            const containerRect = buttonsContainer.getBoundingClientRect();
+            const buttonRect = noBtn.getBoundingClientRect();
+            
+            // Calculate random position within container
+            const maxX = containerRect.width - buttonRect.width;
+            const maxY = containerRect.height - buttonRect.height;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            // Apply new position
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        });
+        
+        // Confetti functions
+        function startConfetti() {
+            confettiContainer.style.display = 'block';
+            
+            // Create confetti pieces
+            const colors = ['#ff4d6d', '#ff8fab', '#ffccd5', '#c9184a', '#ffb3c1'];
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                
+                // Random properties
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const size = Math.random() * 10 + 5;
+                const left = Math.random() * 100;
+                const animationDuration = Math.random() * 3 + 2;
+                const animationDelay = Math.random() * 2;
+                
+                // Apply properties
+                confetti.style.backgroundColor = color;
+                confetti.style.width = size + 'px';
+                confetti.style.height = size + 'px';
+                confetti.style.left = left + 'vw';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.animation = `fall ${animationDuration}s linear ${animationDelay}s infinite`;
+                
+                // Add to container
+                confettiContainer.appendChild(confetti);
+            }
+        }
+        
+        function stopConfetti() {
+            confettiContainer.style.display = 'none';
+            
+            // Remove all confetti pieces
+            while (confettiContainer.firstChild) {
+                confettiContainer.removeChild(confettiContainer.firstChild);
+            }
+        }
+        
+        // Add CSS for confetti fall animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
